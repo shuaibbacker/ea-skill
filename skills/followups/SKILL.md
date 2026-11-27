@@ -1,6 +1,6 @@
 ---
 name: followups
-description: Find every lead or client who has gone quiet and draft a follow-up for each, from the CRM, WhatsApp Web, Gmail and Google Calendar. Drafts only, never sends. Use when the owner says "followups", "/followups", "who do I need to chase", "who should I follow up with", "any leads going cold", or asks who is waiting on them.
+description: Find every lead or client who has gone quiet and draft a follow-up for each, from the CRM, WhatsApp Web, Gmail and Google Calendar. Sends emails only after the owner approves each one; WhatsApp stays drafts. Use when the owner says "followups", "/followups", "who do I need to chase", "who should I follow up with", "any leads going cold", or asks who is waiting on them.
 user-invocable: true
 ---
 

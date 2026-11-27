@@ -5,7 +5,7 @@
     {
       "name": "ea",
       "source": "./",
-      "description": "Drafts-only executive assistant: /ea-setup interview, /followups, /add-leads."
+      "description": "Executive assistant: /ea-setup interview, /followups (sends approved emails), /add-leads."
     }
   ]
 }

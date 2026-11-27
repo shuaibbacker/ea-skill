@@ -1,8 +1,12 @@
-# EA: a drafts-only executive assistant for Claude Code
+# EA: an executive assistant for Claude Code
 
 Your first job for it: **no lead goes cold.**
 
-It reads your CRM, WhatsApp Web, Gmail and Google Calendar, tells you who needs a nudge (and who is waiting on *you*), and writes a draft for each person in your voice. **It never sends anything.** You copy the draft and send it yourself.
+It reads your CRM, WhatsApp Web, Gmail and Google Calendar, tells you who needs a nudge (and who is waiting on *you*), and writes a message for each person in your voice.
+- **Email:** it sends the ones you approve. You see the To, Subject and full text first, say which to send, and Claude Code asks you once more before each one goes out.
+- **WhatsApp:** drafts only. You copy and send them yourself.
+
+Prefer drafts only? Choose that during `/ea-setup` and sending is blocked completely.
 
 ## Install
 
@@ -32,7 +36,7 @@ Then, in Claude Code in your EA folder, type:
 2. **Connects your tools**, one at a time, and tests each:
    - **CRM** (Supabase): connected **read-only**. It proves this by running an update that must fail.
    - **WhatsApp Web**: read through your real Chrome with the **Claude in Chrome** extension (the desktop app's built-in browser is blocked by WhatsApp).
-   - **Gmail** and **Google Calendar**: Claude connectors; send, reply, forward, trash and calendar changes are blocked.
+   - **Gmail** and **Google Calendar**: Claude connectors. Sending and replying are ask-first (or blocked, if you choose drafts only); forward, trash, delete and calendar changes are always blocked.
 3. **Writes your EA folder**: `CLAUDE.md`, `context/` (about you, business, clients, voice), `projects/`, `memory/`, `.mcp.json` and `.claude/settings.json` with the safety blocks.
 4. Offers a first `/followups` run.
 
@@ -42,13 +46,15 @@ Skip any tool you don't use. It works with whatever is connected.
 | Command | What it does |
 |---|---|
 | `/ea-setup` | First-time setup, or redo one part ("redo the connectors", "update my voice") |
-| `/followups` | Who needs a nudge, why, and a draft for each. Or just ask "who do I need to chase?" |
+| `/followups` | Who needs a nudge, why, and a message for each; sends the emails you approve. Or just ask "who do I need to chase?" |
 | `/add-leads` | Add clients or leads from a typed list, a Google Sheet (for example form responses) or a CSV |
 
 Say "remember that …" and it adds the fact to `memory/clients-log.md`.
 
 ## What it will never do
-- Send a message, email or invite, or type into a WhatsApp chat.
+- Send an email you haven't approved in the chat, or email someone who isn't in your CRM or client list.
+- Forward, trash or delete email, or send calendar invites.
+- Type into a WhatsApp chat.
 - Write to your CRM.
 - Promise dates, deadlines or prices in a draft without asking you.
 - Draft to someone who isn't in your CRM or client list.

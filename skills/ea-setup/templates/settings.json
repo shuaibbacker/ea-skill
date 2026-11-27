@@ -1,6 +1,7 @@
 {
   "enabledMcpjsonServers": ["crm"],
   "permissions": {
+    "ask": [],
     "deny": [
       "mcp__crm__apply_migration",
       "mcp__crm__deploy_edge_function"

@@ -50,8 +50,11 @@ Ask before saving other people's contact details: "These will be stored in this 
 - Create one note per project from `templates/projects/project.md`. Finished projects go in `archive/` later.
 
 ## 7. Rules → `CLAUDE.md` "Rules"
+Ask first (multiple choice):
+- **Email sending:** "Send emails after I approve each one" (default) · "Drafts only, I'll send myself". Write the answer into `CLAUDE.md` as `email sending: on` or `off`.
+
 These are fixed; read them out and confirm:
-- **Drafts only.** The EA never sends a message, email or invite, and never types into a WhatsApp chat.
+- **Approval before anything goes out.** Emails are sent only after the owner says yes to that exact email (recipient, subject, text) in the chat. The EA never sends invites, and never types into a WhatsApp chat (WhatsApp is drafts only).
 - **CRM is read-only.**
 - **Never promise dates, deadlines or prices** in a draft without asking first.
 - **Only draft to known contacts** (in the CRM or `clients.md`).

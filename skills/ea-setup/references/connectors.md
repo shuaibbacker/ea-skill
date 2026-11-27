@@ -69,19 +69,23 @@ Tell them: opening a chat marks it as read on their phone too.
 
 ## Gmail (connector)
 
-**What it gives:** the latest email thread with each contact; it can also save **drafts** in Gmail.
-**What's blocked:** sending, replying, forwarding, trashing, deleting drafts and labels, marking spam.
+**What it gives:** the latest email thread with each contact; saving **drafts** in Gmail; and, if email sending is on, **sending** follow-ups the owner has approved one by one.
+**What's blocked:** forwarding, trashing, deleting, marking spam. Sending and replying are either **ask-first** (sending on) or **blocked** (sending off).
 
 ### Connect
 Ask them to connect **Gmail** in Claude: claude.ai → Settings → Connectors (or the Connectors menu in the desktop app), then come back. It may need a new session to appear.
 
-### Find the tool names and deny the risky ones
-Connector tool names include an account-specific id, for example `mcp__1a2b3c4d-…__search_threads`. Find the real prefix with ToolSearch (for example `gmail search_threads`) or `session_connectors_status`, then add to `permissions.deny` every one of these that exists for that prefix:
-`send_message`, `send_draft`, `reply`, `reply_all`, `forward`, `trash_message`, `trash_thread`, `delete_message`, `delete_thread`, `delete_draft`, `delete_label`, `mark_message_spam`, `mark_thread_spam`.
-Also deny any other tool whose name contains `send`, `trash` or `delete`.
+### Find the tool names and set the permissions
+Connector tool names include an account-specific id, for example `mcp__1a2b3c4d-…__search_threads`. Find the real prefix with ToolSearch (for example `gmail search_threads`) or `session_connectors_status`. Then, for every one of these that exists for that prefix:
+- **Always deny** (`permissions.deny`): `forward`, `trash_message`, `trash_thread`, `delete_message`, `delete_thread`, `delete_draft`, `delete_label`, `mark_message_spam`, `mark_thread_spam`, and any other tool whose name contains `forward`, `trash`, `delete` or `spam`.
+- **Send tools** (`send_message`, `send_draft`, `send_email`, `reply`, `reply_all`, and any other tool whose name contains `send` or `reply`):
+  - email sending **on** → put them in `permissions.ask`, so Claude Code asks the owner before every single send, on top of the chat approval. Never put them in `allow`.
+  - email sending **off** → put them in `permissions.deny`.
+- If the deny list from an earlier setup blocks the send tools and sending is now on, move them from `deny` to `ask` (deny always wins over ask).
+- If the connector has **no** send tool at all, tell the owner: emails can only be saved as Gmail drafts for them to send; set `email sending: off`.
 
 ### Test
-Search their recent threads (for example `newer_than:7d`, 5 results) and report how many came back. Don't open personal emails beyond that.
+Search their recent threads (for example `newer_than:7d`, 5 results) and report how many came back. Don't open personal emails beyond that. **Don't send a test email**; the first real send happens in `/followups`, with their approval.
 
 ---
 

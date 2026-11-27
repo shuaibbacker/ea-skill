@@ -1,0 +1,9 @@
+{
+  "name": "ea",
+  "version": "1.0.0",
+  "description": "A drafts-only executive assistant for Claude Code: interviews you, connects your CRM, WhatsApp Web, Gmail and Calendar, and tells you who to follow up with, with a draft for each.",
+  "author": { "name": "Shuaib Backer", "url": "https://github.com/shuaibbacker" },
+  "homepage": "https://github.com/shuaibbacker/ea-skill",
+  "repository": "https://github.com/shuaibbacker/ea-skill",
+  "keywords": ["executive-assistant", "follow-ups", "whatsapp", "crm", "gmail", "calendar"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ea-skill",
+  "owner": { "name": "Shuaib Backer", "url": "https://github.com/shuaibbacker" },
+  "plugins": [
+    {
+      "name": "ea",
+      "source": "./",
+      "description": "Drafts-only executive assistant: /ea-setup interview, /followups, /add-leads."
+    }
+  ]
+}

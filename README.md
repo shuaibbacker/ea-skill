@@ -73,3 +73,6 @@ Say "remember that …" and it adds the fact to `memory/clients-log.md`.
 - **CRM says it needs sign-in**: type `/mcp`, pick **crm**, sign in. If it still isn't connected, restart the session (each session loads the sign-in when it starts).
 - **WhatsApp shows a QR code**: link WhatsApp Web in Chrome (phone → Linked devices).
 - **Supabase project paused** (free tier): restore it in the Supabase dashboard.
+
+## License
+MIT. See [LICENSE](LICENSE).
